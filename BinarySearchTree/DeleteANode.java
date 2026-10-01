@@ -1,0 +1,98 @@
+public class DeleteANode {
+
+    static class Node {
+        int data;
+        Node left;
+        Node right;
+
+        Node(int data) {
+            this.data = data;
+        }
+    }
+
+    public static Node insert(Node root, int val) {
+        if (root == null) {
+            return new Node(val);
+        }
+
+        if (root.data > val) {
+            root.left = insert(root.left, val);
+        } else {
+            root.right = insert(root.right, val);
+        }
+
+        return root;
+    }
+
+    public static void inorder(Node root) {
+        if (root == null) {
+            return;
+        }
+
+        inorder(root.left);
+        System.out.print(root.data + " ");
+        inorder(root.right);
+    }
+
+    public static Node delete(Node root, int val) {
+
+        // Base case
+        if (root == null) {
+            return null;
+        }
+
+        if (root.data < val) {
+            root.right = delete(root.right, val);
+        } else if (root.data > val) {
+            root.left = delete(root.left, val);
+        } else {
+
+            // Case 1: Leaf Node
+            if (root.left == null && root.right == null) {
+                return null;
+            }
+
+            // Case 2: Single Child
+            if (root.left == null) {
+                return root.right;
+            } else if (root.right == null) {
+                return root.left;
+            }
+
+            // Case 3: Both Children
+            Node IS = findInorderSuccessor(root.right);
+            root.data = IS.data;
+            root.right = delete(root.right, IS.data);
+        }
+
+        return root;
+    }
+
+    public static Node findInorderSuccessor(Node root) {
+        while (root.left != null) {
+            root = root.left;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+
+        int values[] = {5, 1, 3, 4, 2, 7};
+
+        Node root = null;
+
+        // Create BST
+        for (int value : values) {
+            root = insert(root, value);
+        }
+
+        System.out.print("Inorder before deletion: ");
+        inorder(root);
+
+        root = delete(root, 1);
+
+        System.out.println();
+        System.out.print("Inorder after deletion: ");
+        inorder(root);
+    }
+}
