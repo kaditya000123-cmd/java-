@@ -17,6 +17,3 @@
 //         System.out.println (IsPalindrone(str));
 //     }
 // }
-
-
-

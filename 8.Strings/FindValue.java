@@ -14,6 +14,7 @@
 
 
 
+
 // // 2.to find total number index value 
 // public class FindValue{
 //     public static void printletter(String str) {
@@ -29,5 +30,3 @@
 //          printletter(fullname);
 //     }
 // }
-
- 

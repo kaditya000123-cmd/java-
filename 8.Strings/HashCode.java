@@ -8,7 +8,6 @@
 
 
 
-
 // //2.
 // public class HashCode{
 //     public static void main(String[] args) {
@@ -31,6 +30,7 @@
 //         System.out.println(sf.hashCode());
 //     }
 //  }  //ans-->> 622488023  -->>62248823
+
 
 
 //4.
